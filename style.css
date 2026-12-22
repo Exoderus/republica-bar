@@ -123,3 +123,16 @@ td input, td select { min-width: 6rem }
   margin: .8rem 0;
 }
 .order-now { color: var(--red) }
+
+/* Urgent purchasing: visible before forecast on desktop and phone. */
+.urgent-counts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin-bottom:.75rem}
+.urgent-counts > div {border:1px solid;padding:.55rem .75rem;border-radius:.5rem;font-size:.88rem;font-weight:650;line-height:1.25}
+.urgent-counts strong {display:block;font-size:1.65rem;line-height:1.15;font-variant-numeric:tabular-nums;margin-bottom:.2rem}
+.urgent-zero {background:#fff1f0;color:#98251e;border-color:#e7b6b2!important}
+.urgent-critical {background:#fff5e3;color:#7a4900;border-color:#e9c88c!important}
+.urgent-zero-text {color:#98251e;font-weight:700}
+.urgent-critical-text {color:#7a4900;font-weight:650}
+.urgent-note {font-size:.875rem;margin:.5rem 0}
+@media (max-width:600px) {
+  .urgent-counts > div {padding:.5rem .65rem}
+}
