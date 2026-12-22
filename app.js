@@ -71,7 +71,14 @@ ${m}`}var WebAuthnError=class extends Error{constructor({message:t,code:e,cause:
   try{sessionStorage.removeItem(key)}catch{} t.go("stock",draftId);
  }
  persist();renderRows();
- const countDetails=h("div");async function showCount(c){const rows=await t.read("count",c.id), day=input(localDay(new Date(c.counted_at)),"date",{max:localDay()});countDetails.replaceChildren(h("h3",{},"Poziții inventariate"),table(["Materie primă","Cantitate","Unitate"],list(rows).map(x=>[x.name,x.counted_quantity,x.base_unit])),c.status==="draft"&&t.financeAccess()&&group(field("Zi de deschidere",day)),c.status==="draft"&&t.financeAccess()&&actions(t.button("Confirmă inventarul",async()=>{if(!window.confirm("Confirmi stocul fizic de deschidere? Cantitățile vor intra în gestiune."))return;await t.write("count.post",{id:c.id,day:day.value});await t.refresh();t.message("Inventarul de deschidere a fost confirmat.")},!0)))}
+ const countDetails=h("div");async function showCount(c){
+ const rows=await t.read("count",c.id), day=input(localDay(new Date(c.counted_at)),"date",{max:localDay()});
+ const children=[h("h3",{},"Poziții inventariate"),table(["Materie primă","Cantitate","Unitate"],list(rows).map(x=>[x.name,x.counted_quantity,x.base_unit]))];
+ if(c.status==="draft"&&t.financeAccess()){
+  children.push(group(field("Zi de deschidere",day)),actions(t.button("Confirmă inventarul",async()=>{if(!window.confirm("Confirmi stocul fizic de deschidere? Cantitățile vor intra în gestiune."))return;await t.write("count.post",{id:c.id,day:day.value});await t.refresh();t.message("Inventarul de deschidere a fost confirmat.")},!0)));
+ }
+ countDetails.replaceChildren(...children);
+}
  const selected=counts.find(x=>x.id===e);if(selected)await showCount(selected);
  const stockQuery=input("","search",{placeholder:"Denumire sau cod"}), low=check(), current=h("div");
  const below=x=>x.quantity!=null&&x.reorder_point!=null&&Number(x.quantity)<=Number(x.reorder_point);
